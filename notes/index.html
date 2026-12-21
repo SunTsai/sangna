@@ -1,0 +1,74 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="桑納筆記｜關於身體感受、自我覺察與成長的生活觀察。">
+  <meta name="theme-color" content="#f5f1eb">
+  <title>桑納筆記 | SANGNA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="journal-header">
+    <a class="brand" href="../index.html" aria-label="回到桑納首頁">
+      <span class="brand-name">桑納</span>
+      <span class="brand-sub">SANGNA</span>
+    </a>
+  </header>
+
+  <main class="journal-main">
+    <section class="journal-intro">
+      <p class="eyebrow">SANGNA JOURNAL</p>
+      <h1>桑納筆記</h1>
+      <p>關於身體感受、自我覺察與成長的觀察。<br>記錄一些生活裡的小故事，以及那些留在心裡的感受。</p>
+    </section>
+
+    <section class="journal-list" aria-label="文章列表">
+
+      {% assign articles = site.notes | sort: "date" | reverse %}
+
+      {% for post in articles %}
+      <article class="journal-card">
+        <a href="{{ post.url | relative_url }}" class="journal-card-link">
+          <p class="journal-category">
+            {{ post.category }}
+          </p>
+
+          <h2>{{ post.title }}</h2>
+
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">
+            {{ post.date | date: "%Y 年 %-m 月 %-d 日" }}
+          </time>
+
+          <p class="journal-excerpt">{{ post.excerpt | strip_html | strip }}</p>
+          <span class="journal-read">閱讀文章 <span>↗</span></span>
+        </a>
+      </article>
+      {% endfor %}
+
+    </section>
+  </main>
+
+  <footer class="journal-footer">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">桑納</span>
+      <span class="brand-sub">SANGNA</span>
+    </a>
+    <span>© <span id="year"></span> SANGNA. All rights reserved.</span>
+  </footer>
+  <script>
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

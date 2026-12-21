@@ -1,0 +1,19 @@
+title: "桑納 SANGNA"
+description: "卸一身疲倦，尋一處心安"
+timezone: Asia/Taipei
+
+markdown: kramdown
+
+excerpt_separator: "<!--more-->"
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: journal-post

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}｜桑納 SANGNA</title>
+  <link rel="stylesheet" href="{{ '/notes/style.css' | relative_url }}">
+</head>
+
+<body>
+  <header class="journal-header">
+    <a class="brand" href="{{ '/notes/' | relative_url }}" aria-label="回到桑納首頁">
+      <span class="brand-name">桑納</span>
+      <span class="brand-sub">SANGNA</span>
+    </a>
+  </header>
+
+  <main class="article-main">
+    <article>
+      <header class="article-header">
+        <p class="journal-category">{{ page.category }}</p>
+        <h1>{{ page.title }}</h1>
+        <p class="article-subtitle">{{ page.subtitle }}</p>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
+          {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}
+        </time>
+      </header>
+      <article class="article-body">
+        {{ content }}
+      </article>
+    </article>
+  </main>
+</body>
+
+</html>
